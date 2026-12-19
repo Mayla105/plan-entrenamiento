@@ -424,6 +424,13 @@ const RM_BASE = [
 ];
 
 function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function validTime(s) { return /^\d+:[0-5]\d$/.test((s || '').trim()); }
+function autoFormatTime(s) {
+  const v = s.trim();
+  if (/^\d{3}$/.test(v)) return v.slice(0, 1) + ':' + v.slice(1);
+  if (/^\d{4}$/.test(v)) return v.slice(0, 2) + ':' + v.slice(2);
+  return v;
+}
 
 function loadRMStore() {
   try {
@@ -461,15 +468,31 @@ function showTab(tab) {
 
 function renderRMView() {
   const list = document.getElementById('rm-list');
-  list.innerHTML = allLifts().map(l => `
+  list.innerHTML = allLifts().map(l => {
+    const isTime = l.unit === 'min';
+    const inp = isTime
+      ? `<input type="text" inputmode="numeric" placeholder="0:00" value="${escHTML(getRM(l.id))}" data-id="${l.id}" data-time="1">`
+      : `<input type="number" step="0.5" min="0" placeholder="0" value="${escHTML(getRM(l.id))}" data-id="${l.id}" inputmode="decimal">`;
+    return `
     <div class="rm-row">
       <div class="rm-row-name">${escHTML(l.name)}</div>
-      <input type="number" step="0.5" min="0" placeholder="0" value="${escHTML(getRM(l.id))}" data-id="${l.id}" inputmode="decimal">
-      <span class="rm-row-unit">${l.unit}</span>
+      ${inp}
+      <span class="rm-row-unit">${isTime ? 'mm:ss' : l.unit}</span>
       <button class="rm-row-del ${l.custom ? '' : 'empty'}" data-del="${l.id}" title="Eliminar">✕</button>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   list.querySelectorAll('input[data-id]').forEach(inp => {
-    inp.addEventListener('input', () => setRM(inp.dataset.id, inp.value));
+    if (inp.dataset.time) {
+      inp.addEventListener('input', () => inp.classList.remove('rm-invalid'));
+      inp.addEventListener('blur', () => {
+        let v = autoFormatTime(inp.value);
+        inp.value = v;
+        if (v === '' || validTime(v)) { setRM(inp.dataset.id, v); inp.classList.remove('rm-invalid'); }
+        else inp.classList.add('rm-invalid');
+      });
+    } else {
+      inp.addEventListener('input', () => setRM(inp.dataset.id, inp.value));
+    }
   });
   list.querySelectorAll('button[data-del]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -491,19 +514,42 @@ function toggleRMAdd() {
   if (open) document.getElementById('rm-add-name').focus();
 }
 
+function updateRMAddValueInput() {
+  const unit = document.getElementById('rm-add-unit').value;
+  const inp = document.getElementById('rm-add-value');
+  if (unit === 'min') {
+    inp.type = 'text'; inp.placeholder = '0:00'; inp.inputMode = 'numeric';
+    inp.removeAttribute('step'); inp.removeAttribute('min');
+  } else {
+    inp.type = 'number'; inp.placeholder = 'Valor'; inp.inputMode = 'decimal';
+    inp.step = '0.5'; inp.min = '0';
+  }
+  inp.value = '';
+}
+
 function addCustomRM(e) {
   e.preventDefault();
   const name = document.getElementById('rm-add-name').value.trim();
-  const value = document.getElementById('rm-add-value').value;
+  const rawVal = document.getElementById('rm-add-value').value.trim();
   const unit = document.getElementById('rm-add-unit').value;
   if (!name) return;
   if (allLifts().some(l => norm(l.name) === norm(name))) { alert('Ya existe un movimiento con ese nombre.'); return; }
+  if (unit === 'min') {
+    const formatted = rawVal ? autoFormatTime(rawVal) : '';
+    if (formatted && !validTime(formatted)) { alert('Ingresá el tiempo en formato mm:ss (ej: 1:30 o 130)'); return; }
+  }
   const s = loadRMStore();
   const id = 'c' + Date.now();
   s.custom.push({ id, name, unit });
-  if (value !== '' && parseFloat(value) > 0) s.values[id] = value;
+  if (unit === 'min') {
+    const formatted = autoFormatTime(rawVal);
+    if (formatted && validTime(formatted)) s.values[id] = formatted;
+  } else {
+    if (rawVal !== '' && parseFloat(rawVal) > 0) s.values[id] = rawVal;
+  }
   saveRMStore(s);
   e.target.reset();
+  updateRMAddValueInput();
   e.target.style.display = 'none';
   renderRMView();
 }

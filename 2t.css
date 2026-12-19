@@ -138,10 +138,11 @@
   .rm-row-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text); }
   .rm-row input { width: 84px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 14px; font-weight: 700; padding: 6px 8px; text-align: center; font-family: inherit; }
   .rm-row input:focus, .rm-add-form input:focus { outline: none; border-color: var(--blue); }
-  .rm-row-unit { width: 34px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .rm-row-unit { width: 40px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
   .rm-row-del { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; width: 24px; padding: 0; }
   .rm-row-del:hover { color: var(--red); }
   .rm-row-del.empty { visibility: hidden; }
+  .rm-row input.rm-invalid { border-color: var(--red) !important; }
   .rm-add-toggle { margin-top: 8px; width: 100%; background: transparent; border: 1px dashed #333; border-radius: 10px; padding: 11px; color: var(--blue); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
   .rm-add-toggle:hover { background: rgba(126,184,247,.06); }
   .rm-add-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
