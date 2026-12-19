@@ -105,9 +105,9 @@ const PLAN2T = {
         }
       ]
     },
-    { id: 'c3', label: 'Ciclo 3', sub: 'S1 · S2 · S3 · S4 · S5 · S6 · S7',
+    { id: 'c3', label: 'Ciclo 3', sub: 'S5 · S6 · S7 · S8 · S9 · S10 · S11 · S12 · S13 · S14 · S15',
       semanas: [
-        { id: 'c3s1', label: 'Semana 1', sub: 'S1', rango: '7 – 12 Sep',
+        { id: 'c3s1', label: 'Semana 5', sub: 'S5', rango: '7 – 12 Sep',
           dias: [
             { id: 'c3s1lun', label: 'Lunes 7/9', sub: 'Snatch Bloques EMOM + Back Squat Waves S1 + Test Tracción + 21-15-9 + Strongman', carga: 'high', contenido: 't-c3s1lun-content' },
             { id: 'c3s1mar', label: 'Martes 8/9', sub: 'Push Jerk Cycling + Strict Press Waves S1 + Test Dips + Capacidad de Trabajo', carga: 'high', contenido: 't-c3s1mar-content' },
@@ -118,7 +118,7 @@ const PLAN2T = {
           ]
         },
         {
-          id: 'c3s2', label: 'Semana 2', sub: 'S2', rango: '14 – 19 Sep',
+          id: 'c3s2', label: 'Semana 6', sub: 'S6', rango: '14 – 19 Sep',
           dias: [
             { id: 'c3s2lun', label: 'Lunes 14/9', sub: 'Snatch Hang Blocks EMOM + Back Squat Waves S2 + Tracción + Metcon 3 Scores + Strongman', carga: 'high', contenido: 't-c3s2lun-content' },
             { id: 'c3s2mar', label: 'Martes 15/9', sub: 'Push Jerk BB Cycling + Push Press Waves S2 + Ring Dips Clusters + Capacidad de Trabajo + Accesorios', carga: 'high', contenido: 't-c3s2mar-content' },
@@ -129,7 +129,7 @@ const PLAN2T = {
           ]
         },
         {
-          id: 'c3s3', label: 'Semana 3', sub: 'S3', rango: '21 – 27 Sep',
+          id: 'c3s3', label: 'Semana 7', sub: 'S7', rango: '21 – 27 Sep',
           dias: [
             { id: 'c3s3lun', label: 'Lunes 21/9', sub: 'Squat Snatch EMOM + Back Squat Waves S3 + Pull-up Clusters + Metcon Indy/Dupla/Cuarteto + Strongman', carga: 'high', contenido: 't-c3s3lun-content' },
             { id: 'c3s3mar', label: 'Martes 22/9', sub: 'Push Jerk Cycling + Push Press Waves S3 + Ring Dips Clusters + Fartlek Invertido', carga: 'high', contenido: 't-c3s3mar-content' },
@@ -140,7 +140,7 @@ const PLAN2T = {
           ]
         },
         {
-          id: 'c3s4', label: 'Semana 4', sub: 'S4 · Descarga', rango: '28 Sep – 4 Oct',
+          id: 'c3s4', label: 'Semana 8', sub: 'S8 · Descarga', rango: '28 Sep – 4 Oct',
           dias: [
             { id: 'c3s4lun', label: 'Lunes 28/9', sub: 'Snatch Complex Descarga + Back Squat Descarga + Pull-up Max + Metcon RPE 7', carga: 'medium', contenido: 't-c3s4lun-content' },
             { id: 'c3s4mar', label: 'Martes 29/9', sub: 'Split Jerk con pausas + Push Press Descarga + Ring Dips Max + Fartlek Sprint-a-Tempo', carga: 'medium', contenido: 't-c3s4mar-content' },
@@ -179,6 +179,94 @@ const PLAN2T = {
             { id: 'c3s7jue', label: 'Jueves 22/10', sub: 'Descanso Activo · Zona 2 · 45–50 min', carga: 'low', contenido: 't-c3s7jue-content' },
             { id: 'c3s7vie', label: 'Viernes 23/10', sub: 'Potencia + Squat Clean Complex + Front Squat 4×6-8 + Open Alaska 27.1 + Capacidad Aeróbica', carga: 'high', contenido: 't-c3s7vie-content' },
             { id: 'c3s7sab', label: 'Sábado 24/10', sub: 'Acondicionamiento Gimnástico (2 bloques) + Open Alaska 27.2', carga: 'high', contenido: 't-c3s7sab-content' },
+          ]
+        },
+        {
+          id: 'c3s8', label: 'Semana 12', rango: '26 Oct – 1 Nov · Descarga / Tapering SF',
+          dias: [
+            { id: 'c3s8lun', label: 'Lunes 26/10', sub: 'Snatch EMOM + Back Squat + Tracción / Tapering Southfit', carga: 'med', contenido: 't-c3s8lun-content' },
+            { id: 'c3s8mar', label: 'Martes 27/10', sub: 'Jerk técnico + Strict Press + Empuje / Tapering Southfit', carga: 'med', contenido: 't-c3s8mar-content' },
+            { id: 'c3s8mie', label: 'Miércoles 28/10', sub: 'Squat Clean + Deadlift + Core / WOD liberado Southfit', carga: 'med', contenido: 't-c3s8mie-content' },
+            { id: 'c3s8jue', label: 'Jueves 29/10', sub: 'Zona 2 · 45 min de trote regenerativo', carga: 'med', contenido: 't-c3s8jue-content' },
+            { id: 'c3s8vie', label: 'Viernes 30/10', sub: 'Complex + Front Squat + HSPU / Snatch velocidad + Evento 2 SF', carga: 'med', contenido: 't-c3s8vie-content' },
+          ]
+        },
+        {
+          id: 'c3s9', label: 'Semana 13', rango: '2 – 8 Noviembre',
+          dias: [
+            { id: 'c3s9lun', label: 'Lunes 2/11', sub: 'Snatch Olas + Back Squat + Tracción / Versión compiten', carga: 'high', contenido: 't-c3s9lun-content' },
+            { id: 'c3s9mar', label: 'Martes 3/11', sub: 'Clean EMOM + Bench Press + Strongman + 5000m Row', carga: 'high', contenido: 't-c3s9mar-content' },
+            { id: 'c3s9mie', label: 'Miércoles 4/11', sub: 'Split Jerk + OHS + Habilidad Gimnástica + Umbral 800m', carga: 'high', contenido: 't-c3s9mie-content' },
+            { id: 'c3s9jue', label: 'Jueves 5/11', sub: 'Zona 2 · 40-50 min / Activación pre-compe', carga: 'med', contenido: 't-c3s9jue-content' },
+            { id: 'c3s9vie', label: 'Viernes 6/11', sub: 'Snatch Complex + Front Squat 80% + HSPU Déficit + Bike/Wall Ball', carga: 'high', contenido: 't-c3s9vie-content' },
+          ]
+        },
+        {
+          id: 'c3s10', label: 'Semana 14', rango: '9 – 15 Noviembre',
+          dias: [
+            { id: 'c3s10lun', label: 'Lunes 9/11', sub: 'Snatch Olas + Back Squat Tempo + Sandbag/T2B + Tracción lastrada', carga: 'high', contenido: 't-c3s10lun-content' },
+            { id: 'c3s10mar', label: 'Martes 10/11', sub: 'Jerk EMOM + Bench Press + Yoke Carry + AMRAP 30 Z2', carga: 'high', contenido: 't-c3s10mar-content' },
+            { id: 'c3s10mie', label: 'Miércoles 11/11', sub: 'Clean desde Blocks + OHS + Técnica Gimnástica + For Time 15', carga: 'high', contenido: 't-c3s10mie-content' },
+            { id: 'c3s10jue', label: 'Jueves 12/11', sub: 'Cardio Zona 2 · 45 min', carga: 'med', contenido: 't-c3s10jue-content' },
+            { id: 'c3s10vie', label: 'Viernes 13/11', sub: 'Snatch pesada + Front Squat 83-85% + Empuje Estricto + Metcon con chaleco', carga: 'high', contenido: 't-c3s10vie-content' },
+          ]
+        },
+        {
+          id: 'c3s11', label: 'Semana 15', rango: '16 – 22 Noviembre',
+          dias: [
+            { id: 'c3s11lun', label: 'Lunes 16/11', sub: 'Snatch Olas + Back Squat 85-87% + Tracción lastrada + Strongman EMOM 24', carga: 'high', contenido: 't-c3s11lun-content' },
+            { id: 'c3s11mar', label: 'Martes 17/11', sub: 'Clean & Jerk 85-90% + HSPU Déficit + Bench Press 85% + Zona 2', carga: 'high', contenido: 't-c3s11mar-content' },
+            { id: 'c3s11mie', label: 'Miércoles 18/11', sub: 'Jerk desde Rack + Core Carries + Habilidad Gimnástica + Intervalos 600m', carga: 'high', contenido: 't-c3s11mie-content' },
+            { id: 'c3s11jue', label: 'Jueves 19/11', sub: 'Descanso Total + Movilidad en casa', carga: 'med', contenido: 't-c3s11jue-content' },
+            { id: 'c3s11vie', label: 'Viernes 20/11', sub: 'Clean 80-85% + Front Squat 87-90% + Empuje Estricto + Metcon 3 Rondas', carga: 'high', contenido: 't-c3s11vie-content' },
+            { id: 'c3s11sab', label: 'Sábado 21/11', sub: 'Simulación · 3 Eventos: Speed Ladder + For Time + AMRAPs', carga: 'high', contenido: 't-c3s11sab-content' },
+          ]
+        }
+      ]
+    },
+    {
+      id: 'c4', label: 'Ciclo 4', sub: 'S1 · S2 · S3 · S4',
+      semanas: [
+        {
+          id: 'c4s1', label: 'Semana 1', rango: '23 – 29 Noviembre · ATD',
+          dias: [
+            { id: 'c4s1lun', label: 'Lunes 23/11', sub: 'Snatch + Back Squat + Tracción / Grupo B ATD', carga: 'high', contenido: 't-c4s1lun-content' },
+            { id: 'c4s1mar', label: 'Martes 24/11', sub: 'Jerk + Bench Press + HSPU / Grupo B ATD', carga: 'high', contenido: 't-c4s1mar-content' },
+            { id: 'c4s1mie', label: 'Miércoles 25/11', sub: 'Power Clean + Deadlift + Habilidades / Velocidad + Front Squat ATD', carga: 'high', contenido: 't-c4s1mie-content' },
+            { id: 'c4s1jue', label: 'Jueves 26/11', sub: 'Movilidad guiada · 25–30 min', carga: 'med', contenido: 't-c4s1jue-content' },
+            { id: 'c4s1vie', label: 'Viernes 27/11', sub: 'Snatch Complex + Front Squat + Ring Dips + Metcon 3 Rondas', carga: 'high', contenido: 't-c4s1vie-content' },
+          ]
+        },
+        {
+          id: 'c4s2', label: 'Semana 2', rango: '30 Nov – 6 Diciembre · ATD',
+          dias: [
+            { id: 'c4s2lun', label: 'Lunes 30/11', sub: 'Snatch + Back Squat / Strict Press + Metcon + Row 2K', carga: 'high', contenido: 't-c4s2lun-content' },
+            { id: 'c4s2mar', label: 'Martes 1/12', sub: 'Power Clean Olas + Bench/Push Press + HSPU Densidad + Strongman', carga: 'high', contenido: 't-c4s2mar-content' },
+            { id: 'c4s2mie', label: 'Miércoles 2/12', sub: 'Jerk + Deadlift + 2 AMRAP + Ring Muscle Up + 5K específico', carga: 'high', contenido: 't-c4s2mie-content' },
+            { id: 'c4s2jue', label: 'Jueves 3/12', sub: 'Rest total (Grupo B) / Activación pre-competencia (Grupo A)', carga: 'med', contenido: 't-c4s2jue-content' },
+            { id: 'c4s2vie', label: 'Viernes 4/12', sub: 'Squat Snatch + Front Squat + Progresión 100 C2B + Strongman', carga: 'high', contenido: 't-c4s2vie-content' },
+            { id: 'c4s2sab', label: 'Sábado 5/12', sub: 'Squat Clean 2RM + Habilidades + Row 1000 + 15-12-9', carga: 'high', contenido: 't-c4s2sab-content' },
+          ]
+        },
+        {
+          id: 'c4s3', label: 'Semana 3', rango: '7 – 13 Diciembre',
+          dias: [
+            { id: 'c4s3lun', label: 'Lunes 7/12', sub: 'Snatch Oleaje + Back Squat/Strict Press + Tracción máxima + Row 2K', carga: 'high', contenido: 't-c4s3lun-content' },
+            { id: 'c4s3mar', label: 'Martes 8/12', sub: 'Hang Power Clean + Bench/Push Press + Strict HSPU + Strongman', carga: 'high', contenido: 't-c4s3mar-content' },
+            { id: 'c4s3mie', label: 'Miércoles 9/12', sub: 'Clean & Jerk + Deadlift + Ring Muscle Up + Strongman', carga: 'high', contenido: 't-c4s3mie-content' },
+            { id: 'c4s3jue', label: 'Jueves 10/12', sub: 'Específico 5KM Run · Último trabajo largo de umbral', carga: 'med', contenido: 't-c4s3jue-content' },
+            { id: 'c4s3vie', label: 'Viernes 11/12', sub: 'Squat Snatch + Front Squat + Calidad C2B + Strongman', carga: 'high', contenido: 't-c4s3vie-content' },
+            { id: 'c4s3sab', label: 'Sábado 12/12', sub: 'Open 14.5 + Quarterfinals 26.1', carga: 'high', contenido: 't-c4s3sab-content' },
+          ]
+        },
+        {
+          id: 'c4s4', label: 'Semana 4', rango: '14 – 20 Diciembre · Semana de Tests',
+          dias: [
+            { id: 'c4s4lun', label: 'Lunes 14/12', sub: 'Tests 1-5: 1RM Snatch + 1RM Back Squat + Dominadas + Dead Hang + 2K Row', carga: 'high', contenido: 't-c4s4lun-content' },
+            { id: 'c4s4mar', label: 'Martes 15/12', sub: 'Tests 6-8: AMRAP 5 HSPU + Max T2B + 5KM Run', carga: 'high', contenido: 't-c4s4mar-content' },
+            { id: 'c4s4mie', label: 'Miércoles 16/12', sub: 'Tests 7-9: 1RM Power Clean + 30 Ring MU + 100 Cal Bike', carga: 'high', contenido: 't-c4s4mie-content' },
+            { id: 'c4s4jue', label: 'Jueves 17/12', sub: 'Descanso total · Solo testeo aeróbico pendiente', carga: 'off', contenido: 't-c4s4jue-content' },
+            { id: 'c4s4vie', label: 'Viernes 18/12', sub: 'Tests 9-12: 1RM Deadlift + 1RM Bench + Max C2B + 100 Burpees', carga: 'high', contenido: 't-c4s4vie-content' },
           ]
         }
       ]
