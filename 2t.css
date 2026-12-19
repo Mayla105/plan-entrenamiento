@@ -128,6 +128,29 @@
   .rm-bar input:focus { outline: none; border-color: var(--green); }
   .rm-bar .rm-clear { background: none; border: none; color: var(--muted); font-size: 11px; cursor: pointer; text-decoration: underline; padding: 0; }
   .rm-bar .rm-clear:hover { color: var(--text); }
+
+  .main-tabs { display: flex; gap: 8px; padding: 16px 28px 0; }
+  .main-tab { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 18px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; color: var(--text2); cursor: pointer; transition: .15s; }
+  .main-tab.active { background: rgba(126,184,247,.1); border-color: rgba(126,184,247,.35); color: var(--blue); }
+  .rm-view { padding: 16px 28px; max-width: 640px; }
+  .rm-intro { font-size: 12px; color: var(--text2); margin-bottom: 14px; line-height: 1.6; }
+  .rm-row { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+  .rm-row-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text); }
+  .rm-row input { width: 84px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 14px; font-weight: 700; padding: 6px 8px; text-align: center; font-family: inherit; }
+  .rm-row input:focus, .rm-add-form input:focus { outline: none; border-color: var(--blue); }
+  .rm-row-unit { width: 34px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .rm-row-del { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; width: 24px; padding: 0; }
+  .rm-row-del:hover { color: var(--red); }
+  .rm-row-del.empty { visibility: hidden; }
+  .rm-add-toggle { margin-top: 8px; width: 100%; background: transparent; border: 1px dashed #333; border-radius: 10px; padding: 11px; color: var(--blue); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .rm-add-toggle:hover { background: rgba(126,184,247,.06); }
+  .rm-add-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .rm-add-form input, .rm-add-form select { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 13px; padding: 8px; font-family: inherit; }
+  .rm-add-form #rm-add-name { flex: 1 1 100%; }
+  .rm-add-form #rm-add-value { flex: 1; min-width: 80px; }
+  .rm-add-save { background: var(--blue); color: #0f0f0f; border: none; border-radius: 6px; padding: 8px 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  .rm-bar select { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 12px; padding: 6px 4px; max-width: 150px; font-family: inherit; }
+  .rm-bar .rm-unit { font-size: 11px; color: var(--muted); font-weight: 600; }
   .note-box { margin: 0 0 12px; background: rgba(184,240,74,.04); border: 1px solid rgba(184,240,74,.12); border-radius: 7px; padding: 10px 13px; font-size: 12px; color: var(--text2); line-height: 1.65; }
   .note-box strong { color: var(--green); }
   .note-warn { background: rgba(245,200,66,.04); border-color: rgba(245,200,66,.15); }

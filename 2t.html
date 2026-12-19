@@ -21,7 +21,24 @@
   <p class="subtitle">Segundo Trimestre · 2026</p>
 </div>
 
-<div class="bwp-wrap">
+<div class="main-tabs">
+  <button class="main-tab active" id="tab-plan" onclick="showTab('plan')">Plan</button>
+  <button class="main-tab" id="tab-rm" onclick="showTab('rm')">Mis RM</button>
+</div>
+
+<div class="rm-view" id="view-rm" style="display:none;">
+  <p class="rm-intro">Cargá tus RM acá. En el plan, cada bloque con porcentajes toma automáticamente el RM del movimiento y muestra los kilos (o reps).</p>
+  <div id="rm-list"></div>
+  <button class="rm-add-toggle" id="rm-add-toggle" onclick="toggleRMAdd()">+ Agregar otro movimiento</button>
+  <form class="rm-add-form" id="rm-add-form" style="display:none;" onsubmit="addCustomRM(event)">
+    <input type="text" id="rm-add-name" placeholder="Nombre (ej: Strict Press)" required maxlength="40">
+    <input type="number" id="rm-add-value" step="0.5" min="0" placeholder="Valor">
+    <select id="rm-add-unit"><option value="kg">kg</option><option value="reps">reps</option></select>
+    <button type="submit" class="rm-add-save">Agregar</button>
+  </form>
+</div>
+
+<div class="bwp-wrap" id="view-plan">
   <div class="bwp-grid">
     <aside class="bwp-sidebar-aside">
       <div id="bwp-mes-list"></div>

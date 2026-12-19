@@ -406,7 +406,113 @@ function renderContent() {
   }
 }
 
+// ───────── Mis RM (almacén global) ─────────
+const RM_STORE_KEY = 'rm_2t_lifts';
+const RM_BASE = [
+  { id: 'back-squat',  name: 'Back Squat',   unit: 'kg',   re: /back squat/ },
+  { id: 'front-squat', name: 'Front Squat',  unit: 'kg',   re: /front squat/ },
+  { id: 'power-clean', name: 'Power Clean',  unit: 'kg',   re: /power clean/ },
+  { id: 'squat-clean', name: 'Squat Clean',  unit: 'kg',   re: /squat clean/ },
+  { id: 'clean-jerk',  name: 'Clean & Jerk', unit: 'kg',   re: /clean\s*(&|and|\+|y)\s*jerk|\bc&j\b/ },
+  { id: 'jerk',        name: 'Jerk',         unit: 'kg',   re: /\bjerk/ },
+  { id: 'power-snatch',name: 'Power Snatch', unit: 'kg',   re: /power snatch/ },
+  { id: 'squat-snatch',name: 'Squat Snatch', unit: 'kg',   re: /squat snatch/ },
+  { id: 'deadlift',    name: 'Deadlift',     unit: 'kg',   re: /deadlift|peso muerto/ },
+  { id: 'push-press',  name: 'Push Press',   unit: 'kg',   re: /push press/ },
+  { id: 'ttb-ubk',     name: 'TTB UBK',      unit: 'reps', re: /\bttb\b|toes[- ]to[- ]bar/ },
+  { id: 'strict-hspu', name: 'Strict HSPU',  unit: 'reps', re: /strict.*hspu|hspu.*strict/ }
+];
+
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+function loadRMStore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(RM_STORE_KEY));
+    if (s && typeof s === 'object') return { values: s.values || {}, custom: s.custom || [] };
+  } catch (e) {}
+  return { values: {}, custom: [] };
+}
+function saveRMStore(s) { localStorage.setItem(RM_STORE_KEY, JSON.stringify(s)); }
+function allLifts() { return RM_BASE.concat(loadRMStore().custom.map(c => ({ id: c.id, name: c.name, unit: c.unit || 'kg', custom: true }))); }
+function getLift(id) { return allLifts().find(l => l.id === id) || null; }
+function getRM(id) { const v = loadRMStore().values[id]; return v === undefined ? '' : v; }
+function setRM(id, val) {
+  const s = loadRMStore();
+  if (val === '' || val === null || isNaN(parseFloat(val))) delete s.values[id]; else s.values[id] = String(val);
+  saveRMStore(s);
+}
+function detectLift(text) {
+  const t = norm(text);
+  for (const l of RM_BASE) if (l.re.test(t)) return l.id;
+  for (const c of loadRMStore().custom) if (t.includes(norm(c.name))) return c.id;
+  return '';
+}
+function escHTML(s) { return String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m])); }
+
+// ───────── Pestaña Mis RM ─────────
+function showTab(tab) {
+  const isRM = tab === 'rm';
+  document.getElementById('view-plan').style.display = isRM ? 'none' : '';
+  document.getElementById('view-rm').style.display = isRM ? '' : 'none';
+  document.getElementById('tab-plan').classList.toggle('active', !isRM);
+  document.getElementById('tab-rm').classList.toggle('active', isRM);
+  if (isRM) renderRMView(); else render();
+}
+
+function renderRMView() {
+  const list = document.getElementById('rm-list');
+  list.innerHTML = allLifts().map(l => `
+    <div class="rm-row">
+      <div class="rm-row-name">${escHTML(l.name)}</div>
+      <input type="number" step="0.5" min="0" placeholder="0" value="${escHTML(getRM(l.id))}" data-id="${l.id}" inputmode="decimal">
+      <span class="rm-row-unit">${l.unit}</span>
+      <button class="rm-row-del ${l.custom ? '' : 'empty'}" data-del="${l.id}" title="Eliminar">✕</button>
+    </div>`).join('');
+  list.querySelectorAll('input[data-id]').forEach(inp => {
+    inp.addEventListener('input', () => setRM(inp.dataset.id, inp.value));
+  });
+  list.querySelectorAll('button[data-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const l = getLift(btn.dataset.del);
+      if (!l || !confirm('¿Eliminar "' + l.name + '"?')) return;
+      const s = loadRMStore();
+      s.custom = s.custom.filter(c => c.id !== l.id);
+      delete s.values[l.id];
+      saveRMStore(s);
+      renderRMView();
+    });
+  });
+}
+
+function toggleRMAdd() {
+  const f = document.getElementById('rm-add-form');
+  const open = f.style.display === 'none';
+  f.style.display = open ? 'flex' : 'none';
+  if (open) document.getElementById('rm-add-name').focus();
+}
+
+function addCustomRM(e) {
+  e.preventDefault();
+  const name = document.getElementById('rm-add-name').value.trim();
+  const value = document.getElementById('rm-add-value').value;
+  const unit = document.getElementById('rm-add-unit').value;
+  if (!name) return;
+  if (allLifts().some(l => norm(l.name) === norm(name))) { alert('Ya existe un movimiento con ese nombre.'); return; }
+  const s = loadRMStore();
+  const id = 'c' + Date.now();
+  s.custom.push({ id, name, unit });
+  if (value !== '' && parseFloat(value) > 0) s.values[id] = value;
+  saveRMStore(s);
+  e.target.reset();
+  e.target.style.display = 'none';
+  renderRMView();
+}
+
+// ───────── Calculadoras dentro del plan ─────────
+let rmBars = [];
+
 function initRMCalculators(container) {
+  rmBars = [];
   const wraps = container.querySelectorAll('.complex-wrap');
   wraps.forEach(wrap => {
     const items = wrap.querySelectorAll('.c-item-reps');
@@ -418,42 +524,75 @@ function initRMCalculators(container) {
 
     const block = wrap.closest('details');
     const titleEl = block ? block.querySelector('.block-title') : null;
+    const subEl = block ? block.querySelector('.block-subtitle') : null;
     const title = titleEl ? titleEl.textContent.trim() : 'RM';
-    const key = 'rm_2t_' + title.replace(/\s+/g, '_');
+    const baseKey = title.replace(/\s+/g, '_');
+    const manualKey = 'rm_2t_' + baseKey;      // valor manual (legacy)
+    const selKey = 'rm_2t_sel_' + baseKey;      // movimiento elegido
+
+    const detected = detectLift(title + ' ' + (subEl ? subEl.textContent : ''));
+    let sel = localStorage.getItem(selKey);
+    if (sel === null) {
+      sel = detected || 'manual';
+      // migrar valor viejo cargado en este bloque al movimiento detectado
+      const old = localStorage.getItem(manualKey);
+      if (detected && old && getRM(detected) === '') setRM(detected, old);
+    }
+    if (sel !== 'manual' && !getLift(sel)) sel = 'manual';
 
     const bar = document.createElement('div');
     bar.className = 'rm-bar';
-    bar.innerHTML = `<label>RM (kg)</label><input type="number" step="0.5" min="0" placeholder="0" class="rm-input"><button type="button" class="rm-clear">borrar</button>`;
+    bar.innerHTML = `<label>RM</label>
+      <select class="rm-sel"><option value="manual">Manual</option>${allLifts().map(l => `<option value="${l.id}">${escHTML(l.name)}</option>`).join('')}</select>
+      <input type="number" step="0.5" min="0" placeholder="0" class="rm-input" inputmode="decimal">
+      <span class="rm-unit">kg</span>
+      <button type="button" class="rm-clear">borrar</button>`;
     wrap.parentElement.insertBefore(bar, wrap);
 
+    const select = bar.querySelector('.rm-sel');
     const input = bar.querySelector('.rm-input');
+    const unitEl = bar.querySelector('.rm-unit');
     const clearBtn = bar.querySelector('.rm-clear');
+    select.value = sel;
 
-    const saved = localStorage.getItem(key);
-    if (saved) { input.value = saved; applyRM(items, saved); }
+    const sync = (skipInput) => {
+      const lift = getLift(select.value);
+      const unit = lift ? lift.unit : 'kg';
+      const val = lift ? getRM(lift.id) : (localStorage.getItem(manualKey) || '');
+      unitEl.textContent = unit;
+      if (!skipInput) input.value = val;
+      applyRM(items, val, unit);
+    };
+    const entry = { sync };
+    rmBars.push(entry);
+    sync(false);
 
-    input.addEventListener('input', () => {
-      if (input.value) localStorage.setItem(key, input.value); else localStorage.removeItem(key);
-      applyRM(items, input.value);
+    select.addEventListener('change', () => {
+      localStorage.setItem(selKey, select.value);
+      sync(false);
     });
 
-    clearBtn.addEventListener('click', () => {
-      input.value = '';
-      localStorage.removeItem(key);
-      applyRM(items, '');
-    });
+    const save = () => {
+      const lift = getLift(select.value);
+      if (lift) setRM(lift.id, input.value);
+      else if (input.value) localStorage.setItem(manualKey, input.value); else localStorage.removeItem(manualKey);
+      rmBars.forEach(b => b.sync(b === entry));
+    };
+    input.addEventListener('input', save);
+    clearBtn.addEventListener('click', () => { input.value = ''; save(); });
   });
 }
 
-function applyRM(items, rmStr) {
+function applyRM(items, rmStr, unit) {
   const rm = parseFloat(rmStr);
+  const isReps = unit === 'reps';
   items.forEach(el => {
     const orig = el.dataset.orig;
     if (!rm || rm <= 0) { el.innerHTML = orig; return; }
     el.innerHTML = orig.replace(/(\d+(?:[.,]\d+)?)%/g, (m, pctStr) => {
       const pct = parseFloat(pctStr.replace(',', '.'));
-      const kg = Math.round((rm * pct / 100) * 2) / 2;
-      return `${m} <span class="c-item-kg">(${kg}kg)</span>`;
+      const val = isReps ? Math.round(rm * pct / 100) : Math.round((rm * pct / 100) * 2) / 2;
+      return `${m} <span class="c-item-kg">(${val}${isReps ? ' reps' : 'kg'})</span>`;
     });
   });
 }
