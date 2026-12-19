@@ -585,14 +585,17 @@ function initRMCalculators(container) {
 
 function applyRM(items, rmStr, unit) {
   const rm = parseFloat(rmStr);
-  const isReps = unit === 'reps';
   items.forEach(el => {
     const orig = el.dataset.orig;
     if (!rm || rm <= 0) { el.innerHTML = orig; return; }
     el.innerHTML = orig.replace(/(\d+(?:[.,]\d+)?)%/g, (m, pctStr) => {
       const pct = parseFloat(pctStr.replace(',', '.'));
-      const val = isReps ? Math.round(rm * pct / 100) : Math.round((rm * pct / 100) * 2) / 2;
-      return `${m} <span class="c-item-kg">(${val}${isReps ? ' reps' : 'kg'})</span>`;
+      const raw = rm * pct / 100;
+      let val, suffix;
+      if (unit === 'reps') { val = Math.round(raw); suffix = ' reps'; }
+      else if (unit === 'min') { val = Math.round(raw * 10) / 10; suffix = ' min'; }
+      else { val = Math.round(raw * 2) / 2; suffix = 'kg'; }
+      return `${m} <span class="c-item-kg">(${val}${suffix})</span>`;
     });
   });
 }
